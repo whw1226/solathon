@@ -11,6 +11,10 @@ poetry run python example/solana_pay/main.py
 
 None of those commands submits a transaction.
 
+To check a replacement devnet endpoint without requesting an airdrop, run `example/rpc.py` first. It reads `SOLANA_RPC_URL` (default: `https://api.devnet.solana.com`) and `SOLANA_OWNER` (a public address). The synchronous example batches `getBalance` and `getVersion`. The asynchronous example makes two separate requests. If the batch fails, the script stops before the async example runs. Check whether the endpoint accepts JSON-RPC batches.
+
+When comparing the [Solana API entries](https://github.com/Chain-Love/chain-love/blob/main/listings/specific-networks/solana/apis.csv) on [Chain.Love](https://www.chain.love/), filter `chain` to `devnet` and check the provider's documentation for batch support. Pass the URL explicitly to `helpers.py` if you later use it. Without a URL argument that script targets `http://127.0.0.1:8899` even when `SOLANA_RPC_URL` is set.
+
 `helpers.py` shows the one-call helpers end to end with test funds: airdrop, send SOL, create a token, mint it, send it and read balances. It needs a local validator (`solana-test-validator`) or a devnet URL:
 
 ```bash
